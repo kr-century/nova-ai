@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://js.puter.com https://*.puter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:*; frame-src https://*.puter.com https://puter.com; object-src 'none'; base-uri 'self';"
+  />
+  <meta name="theme-color" content="#090D16" id="metaThemeColor" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta
+    name="description"
+    content="NOVA AI — Minimal, mobile-first AI chat assistant with Obsidian Aurora UI, automatic local history, voice support, and optional cloud sync."
+  />
+  <title>NOVA AI</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23E0F2FE'/%3E%3Cstop offset='35%25' stop-color='%2338BDF8'/%3E%3Cstop offset='75%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23090D16'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090D16'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- Optional Puter.js v2 SDK loaded passively (never triggers startup popup) -->
+  <script src="https://js.puter.com/v2/" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-sidebar="closed">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="sidebar-head">
+        <button class="new-chat-btn" id="sidebarNewChatBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New chat</span>
+        </button>
+        <button class="sidebar-close-mobile" id="sidebarCloseBtn" type="button" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="threadSearchInput" type="search" placeholder="Search chats..." aria-label="Search chats" autocomplete="off" />
+      </div>
+
+      <div class="thread-list scrollable" id="threadList" role="list"></div>
+
+      <div class="sidebar-foot">
+        <div class="account-card">
+          <div class="avatar" id="accountAvatar">L</div>
+          <div class="account-info">
+            <div class="account-name" id="accountName">On this device</div>
+            <div class="account-sync">
+              <span class="status-dot online" id="syncDot"></span>
+              <span id="syncText">Auto-saved locally</span>
+            </div>
+          </div>
+          <button class="auth-mini-btn" id="accountAuthBtn" type="button">Cloud</button>
+        </div>
+
+        <div class="sidebar-links">
+          <button class="side-link-btn" id="openSettingsBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+          <button class="side-link-btn" id="openGuideBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Guide</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-pane">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggleBtn" type="button" aria-label="Toggle chat history" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="14" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+
+          <div class="brand-mark">
+            <div class="orb orb-sm" id="headerOrb" data-state="idle" aria-hidden="true"></div>
+            <div class="brand-title">
+              <span>NOVA AI</span>
+              <span class="status-dot online" id="headerStatusDot" title="Ready"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="model-pill" id="modelPillBtn" type="button" title="Provider and model">Online</button>
+          <button class="icon-btn" id="headerNewChatBtn" type="button" aria-label="New chat" title="New chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-scroll scrollable" id="chatScroll" aria-live="polite">
+        <div class="chat-inner" id="chatInner"></div>
+      </main>
+
+      <button class="scroll-bottom-btn" id="scrollBottomBtn" type="button" aria-label="Scroll to latest message">
+        <span>Latest</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </button>
+
+      <div class="composer-region">
+        <div class="composer-shell">
+          <form class="composer-form" id="composerForm">
+            <button class="composer-btn mic-btn hidden" id="micBtn" type="button" aria-label="Voice input" title="Voice input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+            </button>
+
+            <textarea
+              id="composerInput"
+              rows="1"
+              placeholder="Message NOVA AI..."
+              aria-label="Message NOVA AI"
+              enterkeyhint="send"
+            ></textarea>
+
+            <button class="composer-btn send-btn" id="sendOrStopBtn" type="submit" aria-label="Send message" title="Send">
+              <svg id="sendIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+              <svg id="stopIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2.5" />
+              </svg>
+            </button>
+          </form>
+          <div class="live-status-hint" id="liveStatusHint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS DRAWER ==================== -->
+  <aside class="settings-drawer" id="settingsDrawer" aria-label="Settings" aria-hidden="true">
+    <div class="panel-head">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-body scrollable">
+      <div class="setting-group">
+        <div class="setting-label">Theme</div>
+        <div class="segmented" id="themeSegmented" role="radiogroup" aria-label="Theme">
+          <button type="button" data-theme-choice="dark">Dark</button>
+          <button type="button" data-theme-choice="light">Light</button>
+          <button type="button" data-theme-choice="system">System</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Font Size</div>
+        <div class="segmented" id="fontSegmented" role="radiogroup" aria-label="Font size">
+          <button type="button" data-font-choice="small">Small</button>
+          <button type="button" data-font-choice="normal">Normal</button>
+          <button type="button" data-font-choice="large">Large</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="providerSelect">AI Mode</label>
+        <select class="field-select" id="providerSelect">
+          <option value="direct">Free Online (No Login)</option>
+          <option value="worker">Custom Endpoint / Cloudflare Worker</option>
+          <option value="puter">Puter Account (Optional Cloud Sync)</option>
+        </select>
+        <div class="setting-desc" id="providerHintText"></div>
+      </div>
+
+      <div class="setting-group hidden" id="workerUrlGroup">
+        <label class="setting-label" for="workerUrlInput">Worker / OpenAI-Compatible HTTPS URL</label>
+        <input
+          class="field-input"
+          id="workerUrlInput"
+          type="url"
+          placeholder="https://your-worker.workers.dev/v1/chat/completions"
+          autocomplete="off"
+        />
+        <div class="setting-desc">
+          Routes requests through your own Cloudflare Worker so your Groq/Gemini key stays server-side with zero user login.
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="modelSelect">AI Model</label>
+        <select class="field-select" id="modelSelect">
+          <option value="">Auto</option>
+        </select>
+        <input
+          class="field-input hidden"
+          id="customModelInput"
+          type="text"
+          placeholder="Enter exact model ID"
+          autocomplete="off"
+        />
+        <div class="setting-desc" id="modelHintText"></div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="personaSelect">Response Style</label>
+        <select class="field-select" id="personaSelect">
+          <option value="balanced">Balanced & Friendly</option>
+          <option value="study">Study Buddy</option>
+          <option value="coder">Coding Assistant</option>
+          <option value="concise">Short & Direct</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="voiceLangSelect">Voice Language</label>
+        <select class="field-select" id="voiceLangSelect">
+          <option value="auto">Auto (en-IN)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi (India)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Live Streaming</div>
+            <div class="setting-desc">Show tokens as they arrive</div>
+          </div>
+          <button class="toggle-switch" id="streamToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle live streaming"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">History & Backup</div>
+        <div class="action-stack">
+          <button class="btn-block" id="syncNowBtn" type="button">Sync Cloud History Now</button>
+          <button class="btn-block" id="exportAllBtn" type="button">Export All Chats (.json)</button>
+          <button class="btn-block" id="importAllBtn" type="button">Import Backup (.json)</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+          <button class="btn-block danger" id="clearAllBtn" type="button">Clear All Chats</button>
+        </div>
+        <div class="setting-desc" id="storageStatsText"></div>
+        <div class="setting-desc error hidden" id="storageErrorText"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== GUIDE / ABOUT MODAL ==================== -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 id="guideTitle">Guide & About</h2>
+        <button class="icon-btn" id="closeGuideBtn" type="button" aria-label="Close guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" type="button" role="tab" data-guide-tab="overview">Overview</button>
+        <button class="modal-tab" type="button" role="tab" data-guide-tab="history">History</button>
+        <button class="modal-tab" type="button" role="tab" data-guide-tab="voice">Voice & Keys</button>
+        <button class="modal-tab" type="button" role="tab" data-guide-tab="about">About</button>
+      </div>
+
+      <div class="panel-body scrollable">
+        <div class="guide-section active" data-guide-panel="overview">
+          <h3>Online AI without login</h3>
+          <ul>
+            <li><strong>Free Online (Default):</strong> Sends prompts to <code>text.pollinations.ai</code> (public third-party API with <code>private: true</code> enabled). Avoid entering passwords or sensitive personal records.</li>
+            <li><strong>Custom Endpoint (Recommended for heavy use):</strong> Deploy the included <code>worker/cloudflare-worker.js</code> with your own free Groq or Gemini key for faster, private zero-login chat.</li>
+            <li><strong>Puter Account (Optional):</strong> Voluntarily connect via the sidebar <strong>Cloud</strong> button or switch AI Mode to Puter for cross-device history sync and additional models.</li>
+          </ul>
+          <p>Naturally mirrors English, Hindi (Devanagari), and Hinglish.</p>
+        </div>
+
+        <div class="guide-section" data-guide-panel="history">
+          <h3>Automatic Local History</h3>
+          <ul>
+            <li>Chats save automatically on your device using <strong>IndexedDB</strong> with <code>localStorage</code> fallback — no account needed.</li>
+            <li>Export individual threads as Markdown (<code>.md</code>) or full backups as JSON (<code>.json</code>) from Settings.</li>
+            <li>Clearing browser site data removes local history unless you exported a backup or enabled optional Cloud sync.</li>
+          </ul>
+          <h3>Optional Cloud Sync</h3>
+          <ul>
+            <li>Uses your stable Puter UUID (not username), merges messages by ID, respects delete tombstones, and enforces Puter KV's 399 KB JSON byte limit.</li>
+            <li>Puter sign-in requires HTTPS (GitHub Pages) or <code>http://localhost</code>.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section" data-guide-panel="voice">
+          <h3>Voice</h3>
+          <ul>
+            <li>Tap <strong>Mic</strong> to dictate (Chromium browsers).</li>
+            <li>Tap <strong>Listen</strong> under any reply to hear it read aloud with Markdown stripped.</li>
+          </ul>
+          <h3>Keyboard (Desktop)</h3>
+          <ul>
+            <li><code>Enter</code> — Send (<code>Shift + Enter</code> for newline).</li>
+            <li><code>Ctrl / Cmd + Shift + O</code> — New chat.</li>
+            <li><code>Esc</code> — Close panels or stop active reply.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section" data-guide-panel="about">
+          <h3>NOVA AI — Obsidian Aurora</h3>
+          <p>
+            <strong>Version:</strong> <code>1.0.2</code><br />
+            <strong>Creator:</strong> Keshav Kumar
+          </p>
+          <p>
+            Minimal, mobile-first AI web assistant built for free static deployment on GitHub Pages.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn-pill primary" id="guideDoneBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal-card compact">
+      <div class="panel-head"><h2 id="confirmTitle">Confirm</h2></div>
+      <div class="panel-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-pill" id="confirmCancelBtn" type="button">Cancel</button>
+        <button class="btn-pill danger" id="confirmOkBtn" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+</body>
+</html>

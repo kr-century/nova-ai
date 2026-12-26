@@ -1,0 +1,9 @@
+name = "nova-ai-proxy"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+UPSTREAM_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_MODEL = "llama-3.3-70b-versatile"
+# Replace with your exact GitHub Pages origin before deploying:
+ALLOWED_ORIGIN = "https://kr-century.github.io"

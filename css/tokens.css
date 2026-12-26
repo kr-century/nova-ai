@@ -1,0 +1,94 @@
+/* ============================================================================
+   NOVA AI — Design Tokens ("Obsidian Aurora")
+   ============================================================================ */
+:root {
+  --font-display: "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --header-h: 56px;
+  --sidebar-w: 276px;
+  --drawer-w: 356px;
+  --content-max: 760px;
+  --app-height: 100dvh;
+  --app-top: 0px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 240ms;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --msg-size: 0.96rem;
+  --msg-line: 1.62;
+
+  /* Dark default — Obsidian Aurora */
+  --bg: #090D16;
+  --bg-subtle: #0D1320;
+  --surface: #111827;
+  --surface-elevated: #172033;
+  --surface-hover: #1E293B;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-1: #38BDF8;
+  --accent-2: #818CF8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.32);
+  --user-bubble-bg: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  --user-bubble-text: #FFFFFF;
+  --code-bg: #060A12;
+  --code-header-bg: #0E1525;
+  --overlay-bg: rgba(3, 6, 14, 0.62);
+  --glass-bg: rgba(17, 24, 39, 0.84);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.48);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --aurora-top: radial-gradient(700px circle at 50% -120px, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.08) 40%, transparent 72%);
+  --success: #34D399;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.22);
+  --scrollbar-hover: rgba(148, 163, 184, 0.38);
+}
+
+html[data-theme="light"] {
+  --bg: #F6F7FA;
+  --bg-subtle: #EEF1F6;
+  --surface: #FFFFFF;
+  --surface-elevated: #F1F5F9;
+  --surface-hover: #E2E8F0;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --accent-1: #0284C7;
+  --accent-2: #4F46E5;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --accent-border: rgba(2, 132, 199, 0.28);
+  --user-bubble-bg: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  --user-bubble-text: #FFFFFF;
+  --code-bg: #0F172A;
+  --code-header-bg: #1E293B;
+  --overlay-bg: rgba(15, 23, 42, 0.42);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
+  --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --aurora-top: radial-gradient(720px circle at 50% -130px, rgba(2, 132, 199, 0.10), rgba(79, 70, 229, 0.06) 42%, transparent 72%);
+  --success: #059669;
+  --warn: #B45309;
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-hover: rgba(15, 23, 42, 0.30);
+}
+
+html[data-font="small"] { --msg-size: 0.88rem; --msg-line: 1.56; }
+html[data-font="normal"] { --msg-size: 0.96rem; --msg-line: 1.62; }
+html[data-font="large"] { --msg-size: 1.06rem; --msg-line: 1.68; }
